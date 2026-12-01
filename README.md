@@ -49,7 +49,7 @@ services:
     container_name: fellwatch
     restart: unless-stopped
     volumes:
-      - ${FELLWATCH_DATA:-./data}:/data   # host data dir <-> container /data — this is the persistence
+      - ${FELLWATCH_DATA:?Set FELLWATCH_DATA in .env}:/data   # host data dir <-> container /data — this is the persistence
 ```
 
 The host data directory comes from `FELLWATCH_DATA`. Source code lives in the
@@ -61,7 +61,8 @@ an absolute path:
 cp .env.example .env   # then edit FELLWATCH_DATA if your path differs
 ```
 
-If `FELLWATCH_DATA` is unset it falls back to `./data` inside the clone. This
+`FELLWATCH_DATA` is required: if `.env` is missing, `docker compose` stops with
+an error instead of silently writing to `./data` inside the clone. This
 is a **bind mount**, not a named Docker volume — deliberate,
 so the SQLite file and raw archive show up as ordinary files on the
 containerHost filesystem for easy backup, inspection, or `sqlite3` access
